@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moot Court 2026 | Registration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&family=Playfair+Display:wght@900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0d0510;
+            background-image: radial-gradient(circle at 20% 30%, #2a123a 0%, transparent 40%),
+                              radial-gradient(circle at 80% 70%, #1e0b29 0%, transparent 40%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            color: #faf3e0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(252, 203, 93, 0.2);
+            padding: 3rem 2rem;
+            border-radius: 60px 20px 60px 20px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+            max-width: 750px;
+            width: 95%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            color: #fccb5d;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+            color: #d1c8b7;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px; 
+            position: relative;
+            width: 100%;
+            height: 60px;
+            margin-top: 2rem;
+        }
+
+        button {
+            width: 180px;
+            height: 60px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        #yesBtn {
+            background: #fccb5d;
+            color: #0d0510;
+            box-shadow: 0 10px 30px rgba(252, 203, 93, 0.3);
+            text-decoration: none;
+            color: #0d0510;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #faf3e0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 100;
+        }
+
+        #success-content { display: none; opacity: 0; transition: opacity 1s; }
+
+        .reg-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 15px 30px;
+            background-color: #fccb5d;
+            color: #0d0510;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .reg-link:hover {
+            transform: scale(1.05);
+        }
+
+        .legal-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1; 
+            animation: moveAround 3s ease-out forwards;
+        }
+
+        @keyframes moveAround {
+            0% { transform: translate(0, 0) scale(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(1.5) rotate(var(--r)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card" id="mainUI">
+        <h2>12th Professor V.S. Mani Memorial International Law Moot Court Competition, 2026</h2>
+        <p>Are you ready to secure your spot in the competition?</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn">PROCEED</button>
+            <button id="noBtn">DECLINE</button>
+        </div>
+    </div>
+
+    <div class="glass-card" id="success-content">
+        <h2>Registration Gateway</h2>
+        <p>Go ahead and complete your registration through the portal below to lock in your spot for the 12th Professor V.S. Mani Memorial International Law Moot Court Competition, 2026.</p>
+        
+        <a href="https://www.jnujaipur.ac.in/academic-events-detail/12th-professor-vs-mani-memorial-international-law-moot-court-competition-2026" target="_blank" class="reg-link">
+            REGISTR NOW
+        </a>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainUI = document.getElementById('mainUI');
+        const successContent = document.getElementById('success-content');
+
+        const runAway = () => {
+            noBtn.style.position = 'fixed';
+            
+            const padding = 100;
+            const x = Math.random() * (window.innerWidth - 180 - padding) + (padding/2);
+            const y = Math.random() * (window.innerHeight - 60 - padding) + (padding/2);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        noBtn.addEventListener('mouseover', runAway);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            runAway();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            mainUI.style.display = 'none';
+            noBtn.style.display = 'none';
+            successContent.style.display = 'block';
+            setTimeout(() => {
+                successContent.style.opacity = '1';
+                showerBehind();
+            }, 50);
+        });
+
+        function showerBehind() {
+            const items = ['⚖️', '🧑🏽‍⚖️', '👨🏽‍⚖️', '📜', '🏛️'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.className = 'legal-particle';
+                    p.innerHTML = items[Math.floor(Math.random() * items.length)];
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 350 + Math.random() * 450;
+                    const x = Math.cos(angle) * distance;
+                    const y = Math.sin(angle) * distance;
+                    const r = Math.random() * 360;
+
+                    p.style.setProperty('--x', `${x}px`);
+                    p.style.setProperty('--y', `${y}px`);
+                    p.style.setProperty('--r', `${r}deg`);
+                    
+                    p.style.left = '50%';
+                    p.style.top = '50%';
+                    p.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 3000);
+                }, i * 15);
+            }
+        }
+    </script>
+</body>
+</html>
